@@ -7,8 +7,8 @@
 <p align="center">HarmonyOS 网盘视频播放器，内置 OpenList</p>
 
 <p align="center">
-  <a href="https://github.com/LuicenZhang/Oplayer/releases/latest"><img src="https://img.shields.io/github/v/release/LuicenZhang/Oplayer" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/LuicenZhang/Oplayer" alt="License"></a>
+  <a href="https://github.com/yucen-z/Oplayer/releases/latest"><img src="https://img.shields.io/github/v/release/yucen-z/Oplayer" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/yucen-z/Oplayer" alt="License"></a>
   <img src="https://img.shields.io/badge/HarmonyOS-6.1.1%20(API%2024)-black" alt="HarmonyOS 6.1.1">
 </p>
 
@@ -30,7 +30,7 @@ Oplayer 把 [OpenList](https://github.com/OpenListTeam/OpenList) 服务端编译
 
 ## 安装
 
-从 [Releases](https://github.com/LuicenZhang/Oplayer/releases/latest) 下载 `Oplayer-<版本>-unsigned.hap`。
+从 [Releases](https://github.com/yucen-z/Oplayer/releases/latest) 下载 `Oplayer-<版本>-unsigned.hap`。
 
 HarmonyOS 真机只接受已签名的应用。Releases 中的安装包未签名，需要用下列任一方式签名并安装。
 
