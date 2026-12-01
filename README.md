@@ -32,30 +32,39 @@ Oplayer 把 [OpenList](https://github.com/OpenListTeam/OpenList) 服务端编译
 
 从 [Releases](https://github.com/LuicenZhang/Oplayer/releases/latest) 下载 `Oplayer-<版本>-unsigned.hap`。
 
+HarmonyOS 真机只接受已签名的应用。Releases 中的安装包未签名，需要用下列任一方式签名并安装。
+
+### 方式一：使用侧载工具（推荐）
+
+使用 [小白调试助手（Auto-Installer）](https://github.com/likuai2010/auto-installer) 或 [DevEco Testing](https://developer.huawei.com/consumer/cn/deveco-testing/) 安装。这两个工具会用你的华为账号为安装包签名，再安装到手机，不需要配置开发环境。
+
+1. 手机开启开发者模式，并在开发者选项中打开 USB 调试。
+2. 用数据线连接电脑，在工具中登录华为账号。
+3. 选择下载的 `.hap` 文件，按工具提示完成签名与安装。
+
 > [!IMPORTANT]
-> Releases 中的安装包未签名，**只能安装在模拟器上**。HarmonyOS 真机只接受已签名的应用，需要按[真机](#真机)一节自行签名。
+> 华为的签名服务器屏蔽了非中国大陆的 IP 地址。在中国大陆以外签名时，需要使用中国大陆的网络。
 
-### 模拟器
+> [!NOTE]
+> 自签名安装的应用有有效期，到期后需要重新签名安装。完成[开发者实名认证](https://developer.huawei.com/consumer/cn/verified/enrollment)可以延长有效期。
 
-1. 安装 [DevEco Studio](https://developer.huawei.com/consumer/cn/deveco-studio/)，在 Device Manager 中启动一台 HarmonyOS 模拟器。
-2. 将 `.hap` 文件拖入模拟器窗口，或使用命令行：
-
-   ```sh
-   hdc install -r Oplayer-1.2.1-unsigned.hap
-   hdc shell aa start -a EntryAbility -b io.github.oplayer.harmony
-   ```
-
-   `hdc` 位于 DevEco Studio 安装目录下的 `sdk/default/openharmony/toolchains/`。
-
-### 真机
-
-签名证书与华为账号和设备绑定，因此需要从源码构建：
+### 方式二：从源码构建
 
 1. 克隆本仓库，按[构建](#构建)一节编译 `libopenlist.so`。
 2. 用 DevEco Studio 打开 `hap/` 目录。
 3. 手机开启开发者模式与 USB 调试，连接电脑。
 4. 打开 **File → Project Structure → Signing Configs**，登录华为账号，勾选 **Automatically generate signature**。
 5. 点击 **Run**，DevEco Studio 会完成签名并安装到手机。
+
+### 模拟器
+
+模拟器可以直接安装未签名的包。在 [DevEco Studio](https://developer.huawei.com/consumer/cn/deveco-studio/) 的 Device Manager 中启动模拟器，将 `.hap` 文件拖入模拟器窗口，或使用命令行：
+
+```sh
+hdc install -r Oplayer-1.2.1-unsigned.hap
+```
+
+`hdc` 位于 DevEco Studio 安装目录下的 `sdk/default/openharmony/toolchains/`。
 
 ## 构建
 
