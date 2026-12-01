@@ -16,6 +16,7 @@ import {
 import { SPRING_UI, SPRING_FAST } from '../common/Motion';
 import { diagWarn } from '../common/DiagLog';
 import { preferences } from '@kit.ArkData';
+import { bundleManager } from '@kit.AbilityKit';
 
 interface RecentItem {
   dir: string;
@@ -106,11 +107,27 @@ export struct FileBrowser {
 
   @State renameFrom: string = '';
   @State renameText: string = '';
+  @State appVersion: string = '';
 
   aboutToAppear() {
     this.disposed = false;
     this.crumbList = crumbs(this.path);
     this.load(false);
+    this.loadAppVersion();
+  }
+
+  // 版本号从安装包读取，避免改 app.json5 后关于页忘记同步
+  private async loadAppVersion(): Promise<void> {
+    try {
+      const info: bundleManager.BundleInfo = await bundleManager.getBundleInfoForSelf(
+        bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT
+      );
+      if (!this.disposed) {
+        this.appVersion = info.versionName;
+      }
+    } catch (e) {
+      diagWarn('FileBrowser', `getBundleInfoForSelf failed: ${(e as Error).message ?? ''}`);
+    }
   }
 
   aboutToDisappear() {
@@ -807,7 +824,7 @@ export struct FileBrowser {
           .borderRadius(12)
           .draggable(false)
         Column() {
-          Text('Oplayer  v1.2.1')
+          Text(this.appVersion.length > 0 ? `Oplayer  v${this.appVersion}` : 'Oplayer')
             .fontSize(16)
             .fontWeight(FontWeight.Medium)
             .fontColor(TEXT)

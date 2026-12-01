@@ -61,7 +61,7 @@ HarmonyOS 真机只接受已签名的应用。Releases 中的安装包未签名�
 模拟器可以直接安装未签名的包。在 [DevEco Studio](https://developer.huawei.com/consumer/cn/deveco-studio/) 的 Device Manager 中启动模拟器，将 `.hap` 文件拖入模拟器窗口，或使用命令行：
 
 ```sh
-hdc install -r Oplayer-1.2.1-unsigned.hap
+hdc install -r Oplayer-1.2.2-unsigned.hap
 ```
 
 `hdc` 位于 DevEco Studio 安装目录下的 `sdk/default/openharmony/toolchains/`。
@@ -146,6 +146,11 @@ probe/                       早期可行性验证用的探针
 - 屏幕适配（按宽度切换单栏/双栏、全屏时自动横屏、横屏避开挖孔）已完成编码，尚未在手机、折叠屏和平板上实际验证，欢迎反馈问题
 - 退到后台或锁屏后，内核服务可能被系统挂起
 - 网盘驱动尚未逐个测试；本地存储只能挂载应用沙箱目录
+
+## 作者
+
+- [@yucen-z](https://github.com/yucen-z)
+- [@Mantoujsxwc](https://github.com/Mantoujsxwc)
 
 ## 致谢
 
