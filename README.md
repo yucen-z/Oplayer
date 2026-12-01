@@ -4,8 +4,38 @@ HarmonyOS 上的网盘视频播放器。把 [OpenList](https://github.com/OpenLi
 
 > `libopenlist.so`（约 158MB）超过 GitHub 单文件上限，不在仓库里，需要按下文「构建」自行编译。
 
-**已实现**：HarmonyOS 6.1.1 / API 24（模拟器）上，应用内启动 OpenList，`127.0.0.1:5244`
-返回 `200 / 8359 字节`，`<title>OpenList</title>`，API 正常响应。截图见 `docs/`。
+**状态**：已在 HarmonyOS 真机与模拟器（6.1.1 / API 24）上测试。
+
+## 截图
+
+截图待更新（界面已整体改版，旧截图移到了 `docs/dev-history/`，仅作开发记录）。
+
+## 安装
+
+从 [Releases](https://github.com/LuicenZhang/Oplayer/releases) 下载 `Oplayer-*-unsigned.hap`。
+
+**未签名的包只能装在模拟器上**，真机会拒绝安装。真机需要自行签名后安装，见下文。
+
+### 模拟器
+
+1. 安装 [DevEco Studio](https://developer.huawei.com/consumer/cn/deveco-studio/)，在 Device Manager 里启动一台 HarmonyOS 模拟器。
+2. 把 `.hap` 文件拖进模拟器窗口；或者用命令行：
+
+   ```sh
+   HDC=/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/toolchains/hdc   # Windows 在 DevEco 安装目录 sdk\default\openharmony\toolchains\hdc.exe
+   $HDC install -r Oplayer-1.2.1-unsigned.hap
+   $HDC shell aa start -a EntryAbility -b io.github.oplayer.harmony
+   ```
+
+### 真机
+
+鸿蒙真机只装签过名的包，签名证书绑定你自己的华为账号和设备。
+
+1. 克隆本仓库，用 DevEco Studio 打开 `hap/` 目录。
+2. 按下文「构建」编译 `libopenlist.so`，放进 `hap/entry/libs/arm64-v8a/`。
+3. 手机打开开发者模式和 USB 调试，连上电脑。
+4. DevEco 里 File → Project Structure → Signing Configs，登录华为账号，勾选 Automatically generate signature。
+5. 点 Run，DevEco 会签名并装到手机上。
 
 ## 目录
 
@@ -72,7 +102,6 @@ $HDC shell aa start -a EntryAbility -b io.github.oplayer.harmony
 ## 还没验证的
 
 - **后台常驻**：退到后台/锁屏后服务还在不在（这是 M4，也是这个方向真正的产品瓶颈）
-- 真机（目前只在模拟器上验证）
 - 存储挂载（本地存储只能挂沙箱；云盘驱动未逐个试）
 - 首次启动的 admin 密码设置（OpenList v4 改成 Web 安装向导了）
 

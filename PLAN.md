@@ -220,7 +220,7 @@ libunwind 与 libc++ 符号。
 
 - `pages/Browse.ets`：Web 组件加载 `http://127.0.0.1:5244`，带返回/刷新
 - 服务就绪后按钮才可用；`module.json5` 加 `ohos.permission.INTERNET`
-- 实测：应用内直接显示 OpenList 首页，文件列表可见（截图 `docs/integrated-browser.jpeg`）
+- 实测：应用内直接显示 OpenList 首页，文件列表可见（截图 `docs/dev-history/integrated-browser.jpeg`）
 
 **注意**：这是"一个 APP 能干两件事"，不是"自带硬解播放器"。真正的播放器要走上表的
 mpv 渲染路线；WebView 里播视频由 ArkWeb 的媒体栈解码，够用但不是 mpv 那套字幕/倍速/选集。
@@ -340,7 +340,7 @@ MPV_RENDER_PARAM_SW_SIZE / SW_FORMAT / SW_STRIDE → 一块 RGB 缓冲
 
 ## M10 ✅ mpv 画面上屏（软件渲染 → PixelMap）
 
-**成功**。截图 `docs/mpv-playing.jpeg`：`0:16 / 63:37`，帧计数 120，画面正常。
+**成功**。截图 `docs/dev-history/mpv-playing.jpeg`：`0:16 / 63:37`，帧计数 120，画面正常。
 
 ### 最终方案
 
