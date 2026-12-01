@@ -811,7 +811,7 @@ export struct FileBrowser {
             .fontSize(16)
             .fontWeight(FontWeight.Medium)
             .fontColor(TEXT)
-          Text('基于 HarmonyOS 系统播放器与本地 OpenList 内核')
+          Text('HarmonyOS 网盘视频播放器，内置 OpenList')
             .fontSize(11)
             .fontColor(TEXT3)
             .margin({ top: 3 })
@@ -853,7 +853,7 @@ export struct FileBrowser {
       .borderRadius(16)
       .margin({ top: 10 })
 
-      Text('本地 OpenList 内核仅绑定本机回环地址，优先走系统 AVPlayer 硬解，兼容模式走 mpv。')
+      Text('OpenList 服务仅监听本机回环地址。默认使用系统播放器硬解，系统无法解码的片源可切换到 mpv 兼容模式。')
         .fontSize(11)
         .fontColor(TEXT3)
         .width('100%')
