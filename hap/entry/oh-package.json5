@@ -1,0 +1,12 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "OpenList Go probe entry module",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "libhego.so": "file:./src/main/cpp/types/libhego",
+    "libmpvbridge.so": "file:./src/main/cpp/types/libmpvbridge"
+  }
+}

@@ -1,0 +1,17 @@
+export const init: () => number;
+export const attach: (surfaceId: string, width: number, height: number) => number;
+export const load: (url: string) => number;
+export const command: (...args: string[]) => number;
+export const setOption: (name: string, value: string) => number;
+export const pause: (paused: boolean) => number;
+export const seek: (seconds: number) => number;
+export const getNumber: (name: string) => number;
+export const getString: (name: string) => string;
+export const status: () => string;
+export const diagLog: () => string;
+export const initSw: (w: number, h: number) => number;
+export const frame: () => ArrayBuffer | undefined;
+export const swSize: () => number[];
+export const videoSize: () => number[];
+export const reattach: (surfaceId: string, width: number, height: number) => number;
+export const destroy: () => number;

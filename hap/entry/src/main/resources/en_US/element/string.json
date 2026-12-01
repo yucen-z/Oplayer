@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Oplayer OpenList entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Oplayer main ability"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Oplayer"
+    }
+  ]
+}

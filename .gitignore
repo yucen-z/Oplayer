@@ -1,0 +1,61 @@
+# ---------- 构建产物 ----------
+.hvigor/
+hap/entry/build/
+hap/build/
+hap/.hvigor/
+hap/entry/.cxx/
+hap/.cxx/
+hap/oh_modules/
+hap/entry/oh_modules/
+hap/entry/.preview/
+*.hap
+*.hsp
+
+# Go 侧编译产物（由 scripts/build-ohos-macos.sh / build-ohos.sh 生成，不入库）
+hap/entry/libs/arm64-v8a/libopenlist.so
+hap/entry/libs/arm64-v8a/libopenlist.h
+hap/entry/libs/arm64-v8a/libhegoprobe.so
+
+# ---------- 本地工具、备份与参考包 ----------
+tools/
+backup/
+*.apk
+
+# ---------- 签名材料（严禁入库）----------
+.sign/
+hap/.sign/
+*.cer
+*.p12
+*.p7b
+*.jks
+*.keystore
+
+# ---------- 根目录临时产物（调试截图 / 故障日志）----------
+/*.jpeg
+/*.jpg
+/*.png
+freeze.txt
+mpv_now.log
+h.txt
+hlog*.txt
+
+# 源码手工备份
+hap/entry/src/main/cpp/*.bak*
+hap/entry/src/main/ets/**/*.bak*
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 测试用视频（体积大，按需本地放置）
+hap/entry/src/main/resources/rawfile/*.mp4
+probe/libs/
+
+# ---------- 本地调试文件（含网盘凭据，绝不入库）----------
+alist_cfg.json
+data.db
+*.dmp
+dist/
