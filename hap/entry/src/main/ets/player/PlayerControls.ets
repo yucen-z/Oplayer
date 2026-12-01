@@ -9,6 +9,8 @@ export struct PlayerTopBar {
   @Prop title: string = '播放';
   @Prop embedded: boolean = false;
   @Prop safeTop: number = 0;
+  @Prop safeLeft: number = 0;
+  @Prop safeRight: number = 0;
   onClose: () => void = () => {
   };
   onTogglePanel: () => void = () => {
@@ -41,7 +43,7 @@ export struct PlayerTopBar {
       }
       .width('100%')
       .height(48)
-      .padding({ left: 4, right: 4 })
+      .padding({ left: this.safeLeft + 4, right: this.safeRight + 4 })
       .linearGradient({ angle: 180, colors: [['#CC000000', 0], ['#00000000', 1]] })
     }
     .width('100%')
@@ -61,6 +63,8 @@ export struct PlayerBottomBar {
   @Prop paused: boolean = false;
   @Prop fullscreen: boolean = false;
   @Prop safeBottom: number = 0;
+  @Prop safeLeft: number = 0;
+  @Prop safeRight: number = 0;
 
   onScrubBegin: () => void = () => {
   };
@@ -185,7 +189,7 @@ export struct PlayerBottomBar {
         .margin({ top: 2 })
       }
       .width('100%')
-      .padding({ left: 14, right: 14, bottom: this.safeBottom + 10 })
+      .padding({ left: this.safeLeft + 14, right: this.safeRight + 14, bottom: this.safeBottom + 10 })
       .linearGradient({ angle: 0, colors: [['#CC000000', 0], ['#00000000', 1]] })
     }
     .width('100%')

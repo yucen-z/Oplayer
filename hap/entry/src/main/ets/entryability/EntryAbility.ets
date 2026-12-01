@@ -11,8 +11,12 @@ export default class EntryAbility extends UIAbility {
       const uiCtx = win.getUIContext();
       const sys: window.AvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
       const nav: window.AvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+      const cut: window.AvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
       AppStorage.setOrCreate('safeTop', uiCtx.px2vp(sys.topRect.height));
       AppStorage.setOrCreate('safeBottom', uiCtx.px2vp(nav.bottomRect.height));
+      // 横屏时挖孔/刘海在左右两侧，只读上下会让返回按钮、进度条被摄像头挡住
+      AppStorage.setOrCreate('safeLeft', uiCtx.px2vp(Math.max(sys.leftRect.width, cut.leftRect.width)));
+      AppStorage.setOrCreate('safeRight', uiCtx.px2vp(Math.max(sys.rightRect.width, cut.rightRect.width)));
     } catch (e) {
       diagWarn('Ability', `updateSafeArea failed: ${(e as Error).message ?? ''}`);
     }

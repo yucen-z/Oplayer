@@ -29,6 +29,7 @@ const TEXT: string = '#182431';
 const TEXT2: string = '#99000000';
 const TEXT3: string = '#66000000';
 const BLUE: string = '#0A59F7';
+const WIDE_MIN_VP: number = 600;
 
 function isAllowedWebUrl(raw: string): boolean {
   const u: string = raw.trim().toLowerCase();
@@ -61,6 +62,8 @@ struct Index {
   @State playDir: string = '/';
   @State showPlayer: boolean = false;
   @State fs: boolean = false;
+  // 是否为了全屏把竖屏手机转成了横屏，退出全屏时据此恢复方向
+  private rotatedForFs: boolean = false;
   @State renameOpen: boolean = false;
 
   @StorageProp('safeTop') safeTop: number = 0;
@@ -154,8 +157,11 @@ struct Index {
       const uiCtx = this.getUIContext();
       const sys: window.AvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
       const nav: window.AvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+      const cut: window.AvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
       AppStorage.setOrCreate('safeTop', uiCtx.px2vp(sys.topRect.height));
       AppStorage.setOrCreate('safeBottom', uiCtx.px2vp(nav.bottomRect.height));
+      AppStorage.setOrCreate('safeLeft', uiCtx.px2vp(Math.max(sys.leftRect.width, cut.leftRect.width)));
+      AppStorage.setOrCreate('safeRight', uiCtx.px2vp(Math.max(sys.rightRect.width, cut.rightRect.width)));
     } catch (e) {
       // 忽略窗口查询失败
     }
@@ -209,16 +215,45 @@ struct Index {
   }
 
   onFsTick() {
-    if (!this.isWide()) {
-      // 窄屏播放器本来就是全屏覆盖，不误切回浅色栏
+    this.setFullscreen(!this.fs);
+  }
+
+  // 进入/退出全屏。窄屏（竖持手机）进入全屏时把屏幕转到横屏：
+  // AUTO_ROTATION_LANDSCAPE 在横屏与反向横屏间随传感器切换，不受控制中心旋转锁影响，锁了竖屏也能横过来看。
+  // 退出时恢复为跟随系统。大屏本来就是横向布局，只切换是否隐藏文件列表，不旋转。
+  private setFullscreen(on: boolean): void {
+    if (on === this.fs) {
       return;
+    }
+    if (on && !this.isWide()) {
+      this.rotatedForFs = true;
+      this.setOrientation(window.Orientation.AUTO_ROTATION_LANDSCAPE);
+    } else if (!on && this.rotatedForFs) {
+      this.rotatedForFs = false;
+      this.setOrientation(window.Orientation.UNSPECIFIED);
     }
     this.getUIContext().animateTo({
       curve: SPRING_PAGE
     }, () => {
-      this.fs = !this.fs;
+      this.fs = on;
     });
     this.syncBars();
+  }
+
+  private async setOrientation(o: window.Orientation): Promise<void> {
+    const ctx = this.getUIContext().getHostContext();
+    if (ctx === undefined) {
+      return;
+    }
+    try {
+      const win: window.Window = await window.getLastWindow(ctx);
+      if (this.disposed) {
+        return;
+      }
+      await win.setPreferredOrientation(o);
+    } catch (e) {
+      diagWarn('Index', `setPreferredOrientation(${o}) failed: ${this.errMsg(e as Object)}`);
+    }
   }
 
   aboutToAppear() {
@@ -337,8 +372,21 @@ struct Index {
     }
   }
 
+  // 双栏布局按窗口宽度判断，阈值 600vp 对应系统 WidthBreakpoint.WIDTH_MD。
+  // 原先按“宽大于高”判断，折叠屏展开（近正方形）和竖放平板会被当成手机用单栏。
+  // 横屏手机宽度通常也超过 600vp，仍走双栏，与原行为一致。
   isWide(): boolean {
-    return this.rootW > this.rootH;
+    return this.rootW >= WIDE_MIN_VP;
+  }
+
+  // 双栏且未全屏时，播放器只占文件列表右侧
+  private playerSplit(): boolean {
+    return this.isWide() && !this.fs;
+  }
+
+  // 文件列表宽度随窗口变宽，大屏上不至于只占一小条
+  private browserWidth(): number {
+    return this.rootW >= 1200 ? 400 : 340;
   }
 
   async refreshState(): Promise<void> {
@@ -519,6 +567,10 @@ struct Index {
     this.showPlayer = false;
     this.playUrl = '';
     this.playTitle = '';
+    if (this.rotatedForFs) {
+      this.rotatedForFs = false;
+      this.setOrientation(window.Orientation.UNSPECIFIED);
+    }
     this.fs = false;
     this.syncBars();
   }
@@ -841,10 +893,7 @@ struct Index {
       return true;
     }
     if (this.fs) {
-      this.getUIContext().animateTo({ curve: SPRING_PAGE }, () => {
-        this.fs = false;
-      });
-      this.syncBars();
+      this.setFullscreen(false);
       return true;
     }
     if (this.showPlayer || this.playUrl.length > 0) {
@@ -893,31 +942,15 @@ struct Index {
                   this.syncBars();
                 }
               })
-                .width(340)
+                .width(this.browserWidth())
               Divider().vertical(true).color('#E3E1D9').strokeWidth(0.5)
             }
             .height('100%')
-            .transition(TransitionEffect.translate({ x: -360 })
+            .transition(TransitionEffect.translate({ x: -(this.browserWidth() + 20) })
               .combine(TransitionEffect.OPACITY)
               .animation({ curve: SPRING_PAGE }))
           }
-          if (this.playUrl.length > 0) {
-            PlayerPane({
-              srcUrl: this.playUrl,
-              srcTitle: this.playTitle,
-              srcDir: this.playDir,
-              embedded: true,
-              fullscreen: this.fs,
-              fsTick: $fsTick,
-              onEpisode: (url: string, title: string) => {
-                this.onPickFile(url, title, this.playDir);
-              },
-              onClose: () => {
-                this.closePlayer();
-              }
-            })
-              .layoutWeight(1)
-          } else {
+          if (this.playUrl.length === 0) {
             Column() {
               SymbolGlyph($r('sys.symbol.play_round_rectangle')).fontSize(72).fontColor(['#C5CBD1'])
               Text('选一个视频开始播放').fontSize(16).fontColor(TEXT2).margin({ top: 20 })
@@ -933,44 +966,45 @@ struct Index {
         .height('100%')
         .transition(TransitionEffect.OPACITY.animation({ curve: SPRING_PAGE }))
       } else {
-        Stack() {
-          FileBrowser({
-            path: $path,
-            renameOpen: $renameOpen,
-            onPlay: (u: string, t: string, d: string) => {
-              this.onPickFile(u, t, d);
-            },
-            onSettings: () => {
-              this.drawer = true;
-              this.syncBars();
-            }
-          })
-
-          if (this.showPlayer && this.playUrl.length > 0) {
-            PlayerPane({
-              srcUrl: this.playUrl,
-              srcTitle: this.playTitle,
-              srcDir: this.playDir,
-              embedded: false,
-              fullscreen: this.fs,
-              fsTick: $fsTick,
-              onEpisode: (url: string, title: string) => {
-                this.onPickFile(url, title, this.playDir);
-              },
-              onClose: () => {
-                this.closePlayer();
-              }
-            })
-              .width('100%')
-              .height('100%')
-              .transition(TransitionEffect.translate({ y: SHIFT_LG })
-                .combine(TransitionEffect.OPACITY)
-                .animation({ curve: SPRING_PAGE }))
+        FileBrowser({
+          path: $path,
+          renameOpen: $renameOpen,
+          onPlay: (u: string, t: string, d: string) => {
+            this.onPickFile(u, t, d);
+          },
+          onSettings: () => {
+            this.drawer = true;
+            this.syncBars();
           }
-        }
-        .width('100%')
-        .height('100%')
-        .transition(TransitionEffect.OPACITY.animation({ curve: SPRING_PAGE }))
+        })
+          .width('100%')
+          .height('100%')
+          .transition(TransitionEffect.OPACITY.animation({ curve: SPRING_PAGE }))
+      }
+
+      // 播放器只有一个实例，放在宽/窄布局分支之外。原先两种布局各建一个 PlayerPane，
+      // 旋转屏幕或点全屏导致布局切换时会销毁重建播放器，视频从头重新加载。
+      if (!this.booting && this.playUrl.length > 0 && (this.isWide() || this.showPlayer)) {
+        PlayerPane({
+          srcUrl: this.playUrl,
+          srcTitle: this.playTitle,
+          srcDir: this.playDir,
+          embedded: this.isWide(),
+          fullscreen: this.fs,
+          fsTick: $fsTick,
+          onEpisode: (url: string, title: string) => {
+            this.onPickFile(url, title, this.playDir);
+          },
+          onClose: () => {
+            this.closePlayer();
+          }
+        })
+          .width(this.playerSplit() ? this.rootW - this.browserWidth() - 0.5 : '100%')
+          .height('100%')
+          .position({ left: this.playerSplit() ? this.browserWidth() + 0.5 : 0, top: 0 })
+          .transition(TransitionEffect.translate({ y: SHIFT_LG })
+            .combine(TransitionEffect.OPACITY)
+            .animation({ curve: SPRING_PAGE }))
       }
 
       if (this.webOpen) {
@@ -1066,7 +1100,7 @@ struct Index {
       const wasWide: boolean = this.isWide();
       this.rootW = w;
       this.rootH = h;
-      const nowWide: boolean = w > h;
+      const nowWide: boolean = this.isWide();
       if (wasWide && !nowWide && this.playUrl.length > 0) {
         this.showPlayer = true;
       } else if (!wasWide && nowWide) {

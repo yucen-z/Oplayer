@@ -9,6 +9,7 @@ export struct PlayerSettingsPanel {
   @Prop panelView: string = 'main';
   @Prop safeTop: number = 0;
   @Prop safeBottom: number = 0;
+  @Prop safeRight: number = 0;
   @Prop vh: number = 640;
 
   @Prop mode: string = 'av';
@@ -267,7 +268,7 @@ export struct PlayerSettingsPanel {
     .constraintSize({ maxHeight: this.maxH() + 58 })
     .backgroundColor('#E6000000')
     .borderRadius(16)
-    .position({ right: 12, top: this.safeTop + 52 })
+    .position({ right: this.safeRight + 12, top: this.safeTop + 52 })
     .transition(TransitionEffect.scale({ x: 0.9, y: 0.9, centerX: '100%', centerY: 0 })
       .combine(TransitionEffect.OPACITY)
       .animation({ curve: SPRING_UI }))

@@ -37,6 +37,8 @@ export struct PlayerPane {
   @Prop @Watch('onFullscreenChanged') fullscreen: boolean = false;
   @StorageProp('safeTop') @Watch('onSafeAreaChanged') safeTop: number = 0;
   @StorageProp('safeBottom') @Watch('onSafeAreaChanged') safeBottom: number = 0;
+  @StorageProp('safeLeft') safeLeft: number = 0;
+  @StorageProp('safeRight') safeRight: number = 0;
   @Link fsTick: number;
   onClose: () => void = () => {
   };
@@ -2896,6 +2898,8 @@ export struct PlayerPane {
           title: this.title,
           embedded: this.embedded,
           safeTop: this.safeTop,
+          safeLeft: this.safeLeft,
+          safeRight: this.safeRight,
           onClose: () => {
             this.onClose();
           },
@@ -2916,6 +2920,8 @@ export struct PlayerPane {
           paused: this.paused,
           fullscreen: this.fullscreen,
           safeBottom: this.safeBottom,
+          safeLeft: this.safeLeft,
+          safeRight: this.safeRight,
           onScrubBegin: () => {
             this.scrubBegin();
           },
@@ -2949,6 +2955,7 @@ export struct PlayerPane {
           panelView: this.panelView,
           safeTop: this.safeTop,
           safeBottom: this.safeBottom,
+          safeRight: this.safeRight,
           vh: this.vh,
           mode: this.mode,
           compat: this.compat,
@@ -3032,7 +3039,7 @@ export struct PlayerPane {
         .justifyContent(FlexAlign.Center)
         .backgroundColor('#66000000')
         .borderRadius(17)
-        .position({ left: 16, top: this.safeTop + 12 })
+        .position({ left: this.safeLeft + 16, top: this.safeTop + 12 })
         .onClick(() => {
           this.locked = false;
           this.hideUnlockTip();
@@ -3047,7 +3054,7 @@ export struct PlayerPane {
         Text('2.0x').fontSize(11).fontColor('#FFFFFF')
           .backgroundColor('#B3000000').borderRadius(10)
           .padding({ left: 9, right: 9, top: 3, bottom: 3 })
-          .position({ right: 12, bottom: this.safeBottom + 6 })
+          .position({ right: this.safeRight + 12, bottom: this.safeBottom + 6 })
           .transition(TransitionEffect.scale({ x: 0.8, y: 0.8 })
             .combine(TransitionEffect.OPACITY)
             .animation({ curve: SPRING_FAST }))
@@ -3055,7 +3062,7 @@ export struct PlayerPane {
 
       if (this.status.length > 0) {
         Text(this.status).fontSize(10).fontColor('#777')
-          .position({ left: 12, bottom: this.safeBottom + 4 })
+          .position({ left: this.safeLeft + 12, bottom: this.safeBottom + 4 })
           .transition(TransitionEffect.OPACITY.animation({ curve: SPRING_FAST }))
       }
     }
