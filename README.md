@@ -26,7 +26,30 @@ Oplayer 把 [OpenList](https://github.com/OpenListTeam/OpenList) 服务端编译
 
 ## 截图
 
-> 界面已改版，新截图待补充。旧版开发截图存档在 [`docs/dev-history/`](docs/dev-history/)。
+以下截图采集自 HUAWEI MatePad Pro 真机（HarmonyOS 6.1.1）。旧版早期开发截图存档在 [`docs/dev-history/`](docs/dev-history/)。
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/player.jpg" alt="全屏播放界面" /><br />
+      <sub>全屏播放界面</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/files.jpg" alt="平板双栏文件浏览" /><br />
+      <sub>平板双栏文件浏览</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings.jpg" alt="内核设置与诊断导出" /><br />
+      <sub>内核设置与诊断导出</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/splash.jpg" alt="启动页" /><br />
+      <sub>启动页（自动拉起本地 OpenList）</sub>
+    </td>
+  </tr>
+</table>
 
 ## 安装
 
